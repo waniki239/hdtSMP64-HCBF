@@ -1,3 +1,8 @@
+> **hdtSMP64-HCBF — FSMP 4.1.1 based fork for HCBF (HairCollisionBodyFollow).**
+> Base: upstream FSMP 4.1.1 (DaymareOn/hdtSMP64, commit `e52ad96`). Branch `hcbf-diagnostics`: diagnostics branch (adds PostSkinningEvent), Plugin API 2.2.0.
+> Branches: `hcbf-integration` (product, API 2.1.0) / `hcbf-diagnostics` (diagnostics, API 2.2.0). `dev` = unmodified upstream copy.
+> Everything below is the upstream README.
+
 # Faster HDT-SMP (FSMP)
 
 Skinned-mesh physics for Skyrim **SE / AE / VR** — the actively-maintained continuation of HDT-SMP.
