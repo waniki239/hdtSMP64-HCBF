@@ -25,3 +25,9 @@ For current known bugs, see the [Nexus bugs tab](https://nexusmods.com/skyrimspe
 ## Credits
 
 See the [Hall of Fame](https://github.com/DaymareOn/hdtSMP64/wiki/01-%E2%80%90-Hall-of-Fame) for the full list of contributors and acknowledgements.
+
+## HCBF fork notes
+
+This fork tracks `DaymareOn/hdtSMP64` on the `dev` branch. The `hcbf-integration` branch adds the
+Plugin API 2.1 `PreSkinningEvent` used by the HairCollisionBodyFollow plugin; see
+`HCBF-FSMP-INTEGRATION.md`.
