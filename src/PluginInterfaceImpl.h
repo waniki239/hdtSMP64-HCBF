@@ -23,8 +23,8 @@ namespace hdt
 		virtual void addListener(IPostStepListener* l) override;
 		virtual void removeListener(IPostStepListener* l) override;
 
-		virtual void addListener(IPreSkinningListener* l) override;
-		virtual void removeListener(IPreSkinningListener* l) override;
+		virtual void addPreSkinningListener(IPreSkinningListener* l) override;
+		virtual void removePreSkinningListener(IPreSkinningListener* l) override;
 
 		void onPostPostLoad();
 

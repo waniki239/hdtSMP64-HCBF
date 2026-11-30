@@ -101,7 +101,11 @@ namespace hdt
 		virtual void addListener(IPostStepListener*) = 0;
 		virtual void removeListener(IPostStepListener*) = 0;
 
-		virtual void addListener(IPreSkinningListener*) = 0;
-		virtual void removeListener(IPreSkinningListener*) = 0;
+		// API 2.1. These are deliberately NOT overloads of addListener/removeListener: MSVC groups
+		// overloaded virtual functions of one name in the vtable, so adding another overload would shift
+		// the slots of the existing ones and break binary compatibility between plugin and FSMP builds.
+		// New virtual functions must always get a unique name and be appended at the end.
+		virtual void addPreSkinningListener(IPreSkinningListener*) = 0;
+		virtual void removePreSkinningListener(IPreSkinningListener*) = 0;
 	};
 }

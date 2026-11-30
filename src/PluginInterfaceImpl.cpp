@@ -50,7 +50,7 @@ void hdt::PluginInterfaceImpl::init(const SKSE::LoadInterface* skse)
 	}
 }
 
-void hdt::PluginInterfaceImpl::addListener(IPreSkinningListener* l)
+void hdt::PluginInterfaceImpl::addPreSkinningListener(IPreSkinningListener* l)
 {
 	if (l) {
 		m_preSkinningDispatcher.AddEventSink(l);
@@ -58,7 +58,7 @@ void hdt::PluginInterfaceImpl::addListener(IPreSkinningListener* l)
 	}
 }
 
-void hdt::PluginInterfaceImpl::removeListener(IPreSkinningListener* l)
+void hdt::PluginInterfaceImpl::removePreSkinningListener(IPreSkinningListener* l)
 {
 	if (l) {
 		m_preSkinningDispatcher.RemoveEventSink(l);
