@@ -66,3 +66,12 @@ resolving the conflict.
 `PreSkinningEvent` is only built and dispatched while at least one listener is registered
 (`PluginInterfaceImpl::hasPreSkinningListeners()`, an atomic counter). Without a listener (HCBF not installed)
 the skinning path only performs one relaxed-cost atomic load per body update.
+
+## ABI note: unique virtual names
+
+Plugin API virtual functions added after 2.0 must NOT be overloads of `addListener`/`removeListener`.
+MSVC groups overloaded virtuals of the same name in the vtable, so a plugin compiled against a header with more
+overloads than the running FSMP registers its listener on the wrong dispatcher (observed: a pre-skinning listener
+received `PostStepEvent` and crashed). The pre-skinning listener functions are therefore named
+`addPreSkinningListener` / `removePreSkinningListener`, and every later addition is appended at the end of the
+interface with a unique name.
