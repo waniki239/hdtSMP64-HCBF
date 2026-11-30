@@ -1,5 +1,5 @@
 > **hdtSMP64-HCBF — FSMP 4.1.1 based fork for HCBF (HairCollisionBodyFollow).**
-> Base: upstream FSMP 4.1.1 (DaymareOn/hdtSMP64, commit `e52ad96`). Branch `hcbf-integration`: product branch (PreSkinningEvent only), Plugin API 2.1.0.
+> Base: upstream FSMP 4.1.1 (DaymareOn/hdtSMP64, commit `2215ec3`; code identical to `e52ad96`, CMake version 4.1.1). Branch `hcbf-integration`: product branch (PreSkinningEvent only), Plugin API 2.1.0.
 > Branches: `hcbf-integration` (product, API 2.1.0) / `hcbf-diagnostics` (diagnostics, API 2.2.0). `dev` = unmodified upstream copy.
 > Everything below is the upstream README.
 
