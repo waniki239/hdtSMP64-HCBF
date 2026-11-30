@@ -63,28 +63,30 @@ namespace hdt
 
 		// Allow plugins to deform skin-space input positions before FSMP performs
 		// its normal bone skinning. The accessors deliberately hide Vertex layout.
-		const PreSkinningEvent preSkinningEvent{
-			m_hcbfBodyId,
-			m_hcbfOwnerFormId,
-			m_name.c_str(),
-			m_vertices.size(),
-			m_useBoundingSphere,
-			this,
-			[](void* context, std::size_t index, float outXYZ[3]) {
-				const auto* body = static_cast<const SkinnedMeshBody*>(context);
-				if (!body || index >= body->m_vertices.size() || !outXYZ) return;
-				const auto& p = body->m_vertices[index].m_skinPos;
-				outXYZ[0] = static_cast<float>(p.x());
-				outXYZ[1] = static_cast<float>(p.y());
-				outXYZ[2] = static_cast<float>(p.z());
-			},
-			[](void* context, std::size_t index, const float xyz[3]) {
-				auto* body = static_cast<SkinnedMeshBody*>(context);
-				if (!body || index >= body->m_vertices.size() || !xyz) return;
-				body->m_vertices[index].m_skinPos.setValue(xyz[0], xyz[1], xyz[2]);
-			}
-		};
-		g_pluginInterface.onPreSkinning(preSkinningEvent);
+		if (g_pluginInterface.hasPreSkinningListeners()) {
+			const PreSkinningEvent preSkinningEvent{
+				m_hcbfBodyId,
+				m_hcbfOwnerFormId,
+				m_name.c_str(),
+				m_vertices.size(),
+				m_useBoundingSphere,
+				this,
+				[](void* context, std::size_t index, float outXYZ[3]) {
+					const auto* body = static_cast<const SkinnedMeshBody*>(context);
+					if (!body || index >= body->m_vertices.size() || !outXYZ) return;
+					const auto& p = body->m_vertices[index].m_skinPos;
+					outXYZ[0] = static_cast<float>(p.x());
+					outXYZ[1] = static_cast<float>(p.y());
+					outXYZ[2] = static_cast<float>(p.z());
+				},
+				[](void* context, std::size_t index, const float xyz[3]) {
+					auto* body = static_cast<SkinnedMeshBody*>(context);
+					if (!body || index >= body->m_vertices.size() || !xyz) return;
+					body->m_vertices[index].m_skinPos.setValue(xyz[0], xyz[1], xyz[2]);
+				}
+			};
+			g_pluginInterface.onPreSkinning(preSkinningEvent);
+		}
 
 		const int size = static_cast<int>(m_vpos.size());
 		const Vertex* __restrict verts = m_vertices.data();

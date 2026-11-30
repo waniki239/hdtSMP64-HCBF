@@ -60,3 +60,9 @@ location (immediately before the skinning loop), the body id / owner metadata, t
 threading rules and all target builds. If upstream changes `SkinnedMeshBody::internalUpdate()`
 or its threading/scheduling model, re-evaluate the event location instead of mechanically
 resolving the conflict.
+
+## Zero cost without listeners
+
+`PreSkinningEvent` is only built and dispatched while at least one listener is registered
+(`PluginInterfaceImpl::hasPreSkinningListeners()`, an atomic counter). Without a listener (HCBF not installed)
+the skinning path only performs one relaxed-cost atomic load per body update.
