@@ -54,6 +54,7 @@ void hdt::PluginInterfaceImpl::addListener(IPreSkinningListener* l)
 {
 	if (l) {
 		m_preSkinningDispatcher.AddEventSink(l);
+		m_preSkinningListenerCount.fetch_add(1, std::memory_order_release);
 	}
 }
 
@@ -61,5 +62,9 @@ void hdt::PluginInterfaceImpl::removeListener(IPreSkinningListener* l)
 {
 	if (l) {
 		m_preSkinningDispatcher.RemoveEventSink(l);
+		auto count = m_preSkinningListenerCount.load(std::memory_order_relaxed);
+		while (count != 0 && !m_preSkinningListenerCount.compare_exchange_weak(
+			count, count - 1, std::memory_order_release, std::memory_order_relaxed)) {
+		}
 	}
 }
