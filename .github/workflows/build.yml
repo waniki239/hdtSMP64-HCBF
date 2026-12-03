@@ -1,4 +1,5 @@
 name: Continuous FSMP mod build
+# HCBF: pushing a ci/** branch builds all AVX variants and publishes a prerelease (used for the HCBF-enabled FSMP release).
 on:
   push:
     branches:
