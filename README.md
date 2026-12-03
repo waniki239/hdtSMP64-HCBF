@@ -1,6 +1,8 @@
 > **hdtSMP64-HCBF — FSMP 4.1.1 based fork for HCBF (HairCollisionBodyFollow).**
 > Base: upstream FSMP 4.1.1 (DaymareOn/hdtSMP64, commit `2215ec3`; code identical to `e52ad96`, CMake version 4.1.1). Branch `hcbf-integration`: product branch (PreSkinningEvent only), Plugin API 2.1.0.
 > Branches: `hcbf-integration` (product, API 2.1.0) / `hcbf-diagnostics` (diagnostics, API 2.2.0). `dev` = unmodified upstream copy.
+> **For users:** this fork exists only to provide the Plugin API that [HairCollisionBodyFollow (HCBF)](https://github.com/waniki239/HairCollisionBodyFollow) needs. Download the built `hdtSMP64.dll` from the [Releases](https://github.com/waniki239/hdtSMP64-HCBF/releases) page and install it together with HCBF; do not mix it with other FSMP builds.
+> **License:** GPL-3.0 with additional permissions, same as upstream (`LICENSE`, `EXCEPTIONS`). This repository is the corresponding source of the released DLL.
 > Everything below is the upstream README.
 
 # Faster HDT-SMP (FSMP)
